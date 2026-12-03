@@ -1,0 +1,54 @@
+{
+  "name": "student-performance-analyzer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "migrate": "node database/migrate.js",
+    "seed:admin": "node backend/scripts/init_admin.js",
+    "test:integrity": "node database/test_integrity.js",
+    "test:api": "node backend/scripts/test_student_api.js",
+    "test:academic-api": "node backend/scripts/test_academic_api.js",
+    "test:marks-api": "node backend/scripts/test_assessment_marks_api.js",
+    "test:attendance-api": "node backend/scripts/test_attendance_api.js",
+    "test:auth-middleware": "node backend/scripts/test_auth_middleware.js",
+    "test:auth-api": "node backend/scripts/test_auth_api.js",
+    "test:rbac-api": "node backend/scripts/test_rbac_api.js",
+    "test:admin-academic-years": "node backend/scripts/test_admin_academic_years.js",
+    "test:admin-semesters": "node backend/scripts/test_admin_semesters.js",
+    "test:admin-subjects": "node backend/scripts/test_admin_subjects.js",
+    "test:admin-teachers": "node backend/scripts/test_admin_teachers.js",
+    "test:admin-students": "node backend/scripts/test_admin_students.js",
+    "test:admin-offerings-enrollments": "node backend/scripts/test_admin_offerings_enrollments.js",
+    "test:admin-user-accounts": "node backend/scripts/test_admin_user_accounts.js",
+    "test:teacher-dashboard": "node backend/scripts/test_teacher_dashboard.js",
+    "test:student-dashboard": "node backend/scripts/test_student_dashboard.js",
+    "test:reports": "node backend/scripts/test_reports.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "mysql2": "^3.24.6",
+    "pdfkit": "^0.21.0"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

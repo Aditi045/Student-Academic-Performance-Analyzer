@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Student Academic Performance Analyzer</title>
+  
+  <!-- Favicon / Meta -->
+  <meta name="description" content="Secure portal for Student Academic Performance Analyzer - Institutional governance, faculty gradebooks, and student performance tracking.">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Inter Font Family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Toast Notification Mount -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <div class="auth-page-wrapper">
+
+    <!-- ====================================================================
+         Left Side: Enterprise Brand Hero Panel
+         ==================================================================== -->
+    <aside class="auth-brand-side" aria-label="Product Highlights">
+      <div class="auth-brand-header">
+        <div class="brand-badge">
+          <span data-icon="sparkles" data-width="14" data-height="14"></span>
+          <span>Academic Intelligence Platform</span>
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-logo-icon">
+            <span data-icon="brand-logo" data-width="26" data-height="26"></span>
+          </div>
+          <div>
+            <div class="brand-name">Performance Analyzer</div>
+            <div class="brand-subtitle">Higher Education Academic Suite</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-content">
+        <h1 class="hero-headline">
+          Data-Driven Academic Insights &amp; <span>Precision Analytics</span>
+        </h1>
+        <p class="hero-description">
+          A unified, enterprise-grade academic command center delivering real-time student evaluation, automated gradebook calculations, and definitive institutional oversight.
+        </p>
+
+        <!-- Value Proposition Feature Cards -->
+        <div class="value-props-list">
+          <div class="value-prop-card">
+            <div class="value-prop-icon">
+              <span data-icon="bar-chart-2" data-width="18" data-height="18"></span>
+            </div>
+            <div>
+              <div class="value-prop-title">Continuous Evaluation &amp; Analytics</div>
+              <div class="value-prop-desc">Automated grade aggregation, semester SGPA computation, and configurable attendance defaulter threshold tracking.</div>
+            </div>
+          </div>
+
+          <div class="value-prop-card">
+            <div class="value-prop-icon">
+              <span data-icon="shield" data-width="18" data-height="18"></span>
+            </div>
+            <div>
+              <div class="value-prop-title">Strict Role-Based Workspaces</div>
+              <div class="value-prop-desc">Tailored, isolated portals for Administrators, Faculty Members, and Students secured by cryptographic JWT tokens.</div>
+            </div>
+          </div>
+
+          <div class="value-prop-card">
+            <div class="value-prop-icon">
+              <span data-icon="award" data-width="18" data-height="18"></span>
+            </div>
+            <div>
+              <div class="value-prop-title">Automated Academic Governance</div>
+              <div class="value-prop-desc">Zero marks-ceiling leakage, atomic database integrity triggers, and immutable audit event logging.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-brand-footer">
+        <div class="security-seal">
+          <span data-icon="shield" data-width="16" data-height="16"></span>
+          <span>Enterprise RBAC Security • 256-Bit JWT Encryption</span>
+        </div>
+        <div class="tech-spec">v1.0.0-phase7</div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         Right Side: Authentication Form
+         ==================================================================== -->
+    <main class="auth-form-side">
+      <div class="auth-card-container">
+        
+        <div class="auth-form-header">
+          <h2 class="auth-form-title">Welcome Back</h2>
+          <p class="auth-form-subtitle">Sign in with your institutional credentials to access your portal</p>
+        </div>
+
+        <!-- Dynamic Feedback Alerts -->
+        <div id="auth-error-alert" class="auth-alert auth-alert-error" role="alert">
+          <span class="auth-alert-icon" data-icon="alert-circle" data-width="18" data-height="18"></span>
+          <span id="auth-error-message">Invalid email or password.</span>
+        </div>
+
+        <div id="auth-info-alert" class="auth-alert auth-alert-info" role="status">
+          <span class="auth-alert-icon" data-icon="info" data-width="18" data-height="18"></span>
+          <span id="auth-info-message">You have been logged out successfully.</span>
+        </div>
+
+        <!-- The Authentication Form -->
+        <form id="login-form" novalidate>
+          
+          <!-- Email Input -->
+          <div class="form-group">
+            <label for="email" class="form-label">
+              <span>Institutional Email</span>
+              <span class="required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrapper">
+              <span class="input-icon-left" data-icon="mail" data-width="18" data-height="18"></span>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="form-input has-icon-left" 
+                placeholder="name@performance.edu"
+                autocomplete="email" 
+                required
+                autofocus
+              >
+            </div>
+            <div id="email-error" class="form-error-msg" style="display: none;"></div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group">
+            <label for="password" class="form-label">
+              <span>Password</span>
+              <span class="required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrapper">
+              <span class="input-icon-left" data-icon="lock" data-width="18" data-height="18"></span>
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                class="form-input has-icon-left has-icon-right" 
+                placeholder="••••••••••••"
+                autocomplete="current-password" 
+                required
+              >
+              <button 
+                type="button" 
+                id="toggle-password-btn" 
+                class="password-toggle-btn" 
+                aria-label="Show password"
+              >
+                <span data-icon="eye" data-width="18" data-height="18"></span>
+              </button>
+            </div>
+            <div id="password-error" class="form-error-msg" style="display: none;"></div>
+          </div>
+
+          <!-- Form Options -->
+          <div class="form-options">
+            <span class="remember-checkbox-label" style="color: var(--color-slate-500); cursor: default;">
+              <span data-icon="shield" data-width="14" data-height="14"></span>
+              <span>Session-scoped authentication</span>
+            </span>
+            <a href="#" class="forgot-password-link" onclick="window.Toast.info('Password Assistance', 'Contact your institution system administrator to reset credentials.', 3500); return false;">
+              Need help?
+            </a>
+          </div>
+
+          <!-- Submit Button with Loading State -->
+          <button type="submit" id="login-submit-btn" class="btn btn-primary auth-submit-btn">
+            <span>Sign In to Portal</span>
+            <span data-icon="arrow-right" data-width="18" data-height="18"></span>
+          </button>
+
+        </form>
+
+        <div class="auth-footer-notice">
+          <span data-icon="lock" data-width="13" data-height="13"></span>
+          <span>Protected by 256-bit token authentication &amp; RBAC policies</span>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/icons.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+
+</body>
+</html>

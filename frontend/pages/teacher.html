@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard — Student Academic Performance Analyzer</title>
+
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="role-theme-teacher" data-expected-role="Teacher">
+
+  <!-- Toast Notification Mount -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+
+    <!-- ====================================================================
+         Sidebar Navigation (Teacher)
+         ==================================================================== -->
+    <aside class="app-sidebar" aria-label="Faculty Navigation">
+
+      <!-- Sidebar Brand Header -->
+      <div class="sidebar-header">
+        <a href="#overview" class="sidebar-brand">
+          <div class="sidebar-brand-icon" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+            <span data-icon="brand-logo" data-width="22" data-height="22"></span>
+          </div>
+          <div class="sidebar-brand-text">
+            <span class="sidebar-brand-title">Performance Analyzer</span>
+            <span class="sidebar-brand-desc">Faculty Portal</span>
+          </div>
+        </a>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-2);">
+          <div class="sidebar-role-indicator" style="margin-top: 0;">
+            <span class="status-dot"></span>
+            <span>Faculty Member</span>
+          </div>
+          <button type="button" id="desktop-sidebar-toggle" class="desktop-sidebar-toggle" title="Collapse sidebar" aria-label="Toggle sidebar collapse">
+            <span data-icon="sidebar" data-width="15" data-height="15"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Links Container -->
+      <div class="sidebar-nav-container">
+
+        <!-- MAIN Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-heading">Main</div>
+          <a href="#overview" class="nav-link active" id="nav-tch-overview" data-view="overview" title="Faculty Overview">
+            <span class="nav-link-icon" data-icon="layers"></span>
+            <span>Overview</span>
+          </a>
+        </div>
+
+        <!-- TEACHING & COURSES Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-heading">Teaching &amp; Courses</div>
+          <a href="#courses" class="nav-link" id="nav-tch-courses" data-view="courses" title="My Assigned Courses">
+            <span class="nav-link-icon" data-icon="book-open"></span>
+            <span>My Courses</span>
+          </a>
+          <a href="#roster" class="nav-link" id="nav-tch-roster" data-view="roster" title="Student Class Roster">
+            <span class="nav-link-icon" data-icon="users"></span>
+            <span>Student Roster</span>
+          </a>
+        </div>
+
+        <!-- EVALUATION & GRADES Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-heading">Evaluation &amp; Grades</div>
+          <a href="#assessments" class="nav-link" id="nav-tch-assessments" data-view="assessments" title="Assessments Management">
+            <span class="nav-link-icon" data-icon="award"></span>
+            <span>Assessments</span>
+          </a>
+          <a href="#marks" class="nav-link" id="nav-tch-marks" data-view="marks" title="Marks Entry &amp; Grading">
+            <span class="nav-link-icon" data-icon="trending-up"></span>
+            <span>Marks</span>
+          </a>
+          <a href="#attendance" class="nav-link" id="nav-tch-attendance" data-view="attendance" title="Attendance Register">
+            <span class="nav-link-icon" data-icon="check-circle-2"></span>
+            <span>Attendance</span>
+          </a>
+        </div>
+
+        <!-- REPORTS & ACCOUNT Section -->
+        <div class="sidebar-nav-section">
+          <div class="sidebar-nav-heading">Insights &amp; Account</div>
+          <a href="#analytics" class="nav-link" id="nav-tch-analytics" data-view="analytics" title="Performance &amp; Attendance Analytics">
+            <span class="nav-link-icon" data-icon="bar-chart-2"></span>
+            <span>Performance Analytics</span>
+          </a>
+          <a href="#reports" class="nav-link" id="nav-tch-reports" data-view="reports" title="Teaching Reports &amp; Exports">
+            <span class="nav-link-icon" data-icon="file-text"></span>
+            <span>Teaching Reports</span>
+          </a>
+          <a href="#profile" class="nav-link" id="nav-tch-profile" data-view="profile" title="Faculty Profile &amp; Account">
+            <span class="nav-link-icon" data-icon="user"></span>
+            <span>Profile / Account</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Sidebar Footer User Card -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-info">
+            <div class="avatar avatar-teacher avatar-sm">
+              <span class="user-avatar-initials">TC</span>
+            </div>
+            <div class="sidebar-user-details">
+              <span class="sidebar-user-name user-display-name">Faculty Member</span>
+              <span class="sidebar-user-email user-display-email">teacher@performance.edu</span>
+            </div>
+          </div>
+          <button type="button" class="sidebar-logout-btn action-logout" aria-label="Sign out">
+            <span data-icon="log-out" data-width="16" data-height="16"></span>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ====================================================================
+         Main Viewport & Header
+         ==================================================================== -->
+    <div class="app-main-viewport">
+
+      <!-- Topbar Header -->
+      <header class="app-topbar">
+
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-toggle" aria-label="Toggle navigation menu">
+            <span data-icon="menu" data-width="20" data-height="20"></span>
+          </button>
+
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <span>Portal</span>
+            <span>/</span>
+            <span>Faculty Desk</span>
+            <span>/</span>
+            <span class="breadcrumb-item active" id="breadcrumb-current-page">Overview</span>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+
+          <div class="term-status-pill" id="active-term-pill">
+            <span class="status-dot status-dot-neutral" id="active-term-dot"></span>
+            <span id="active-term-text">No Active Academic Term</span>
+          </div>
+
+          <button type="button" class="notifications-btn" id="btn-tch-alerts" aria-label="Low attendance summary alert">
+            <span data-icon="bell" data-width="18" data-height="18"></span>
+            <span class="notifications-badge" id="tch-notif-dot" style="display: none;"></span>
+          </button>
+
+          <!-- User Menu Dropdown Pill -->
+          <div class="user-menu-dropdown">
+            <button type="button" class="user-profile-pill" aria-expanded="false" aria-haspopup="true">
+              <div class="avatar avatar-teacher avatar-sm">
+                <span class="user-avatar-initials">TC</span>
+              </div>
+              <div class="user-profile-info">
+                <span class="user-profile-name user-display-name">Faculty Member</span>
+                <span class="user-profile-role user-display-role">Teacher</span>
+              </div>
+              <span data-icon="chevron-down" data-width="14" data-height="14" style="color: var(--color-slate-400);"></span>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div class="user-dropdown-menu" role="menu">
+              <div class="dropdown-header">
+                <div class="dropdown-header-name user-display-name">Faculty Member</div>
+                <div class="dropdown-header-email user-display-email">teacher@performance.edu</div>
+              </div>
+
+              <button type="button" class="dropdown-item open-account-modal-btn" role="menuitem">
+                <span data-icon="user" data-width="16" data-height="16"></span>
+                <span>Account Modal</span>
+              </button>
+
+              <button type="button" class="dropdown-item" id="btn-tch-dropdown-courses" role="menuitem">
+                <span data-icon="book-open" data-width="16" data-height="16"></span>
+                <span>My Assigned Courses</span>
+              </button>
+
+              <div class="dropdown-divider"></div>
+
+              <button type="button" class="dropdown-item text-danger action-logout" role="menuitem">
+                <span data-icon="log-out" data-width="16" data-height="16"></span>
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="app-main-content">
+
+        <!-- ==================================================================
+             VIEW 1: TEACHER OVERVIEW
+             ================================================================== -->
+        <div id="view-tch-overview" class="dashboard-view active">
+
+          <!-- Welcome Greeting Banner -->
+          <section class="welcome-banner" aria-label="Welcome Summary">
+            <div class="welcome-text-wrap">
+              <div class="welcome-role-tag">
+                <span class="badge badge-teacher"><span class="user-department-tag">Faculty Portal</span></span>
+              </div>
+              <h1 class="welcome-title">
+                <span id="dynamic-greeting-text">Good day</span>, <span class="greeting-user-name">Professor</span>!
+              </h1>
+              <p class="welcome-subtitle">
+                Inspect your assigned courses, manage assessments, record student marks, conduct attendance roll calls, and track class performance analytics.
+              </p>
+            </div>
+
+            <div class="welcome-meta">
+              <div class="current-datetime-badge">
+                <span data-icon="calendar" data-width="14" data-height="14"></span>
+                <span id="live-datetime-text">Today</span>
+              </div>
+              <div class="session-security-status">
+                <span>Last login: </span>
+                <strong class="last-login-time">Active session</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- KPI Metric Cards Grid -->
+          <section class="metric-cards-grid" aria-label="Faculty Metrics" style="margin-bottom: var(--space-5);">
+
+            <div class="metric-card accent-teacher">
+              <div class="metric-header">
+                <span class="metric-label">Assigned Subjects</span>
+                <div class="metric-icon-wrap" style="color: var(--role-teacher-accent);">
+                  <span data-icon="book-open" data-width="18" data-height="18"></span>
+                </div>
+              </div>
+              <div class="metric-value" id="teacher-stat-offerings">—</div>
+              <div class="metric-trend trend-neutral">
+                <span data-icon="info" data-width="14" data-height="14"></span>
+                <span id="teacher-stat-offerings-desc">Assigned semester offerings</span>
+              </div>
+            </div>
+
+            <div class="metric-card accent-student">
+              <div class="metric-header">
+                <span class="metric-label">Enrolled Students</span>
+                <div class="metric-icon-wrap" style="color: var(--role-student-accent);">
+                  <span data-icon="users" data-width="18" data-height="18"></span>
+                </div>
+              </div>
+              <div class="metric-value" id="teacher-stat-students">—</div>
+              <div class="metric-trend trend-neutral">
+                <span data-icon="info" data-width="14" data-height="14"></span>
+                <span id="teacher-stat-students-desc">Unique students across courses</span>
+              </div>
+            </div>
+
+            <div class="metric-card accent-admin">
+              <div class="metric-header">
+                <span class="metric-label">Total Assessments</span>
+                <div class="metric-icon-wrap" style="color: var(--role-admin-accent);">
+                  <span data-icon="award" data-width="18" data-height="18"></span>
+                </div>
+              </div>
+              <div class="metric-value" id="teacher-stat-assessments">—</div>
+              <div class="metric-trend trend-neutral">
+                <span data-icon="info" data-width="14" data-height="14"></span>
+                <span id="teacher-stat-assessments-desc">Configured evaluation items</span>
+              </div>
+            </div>
+
+            <div class="metric-card accent-success">
+              <div class="metric-header">
+                <span class="metric-label">Attendance Sessions</span>
+                <div class="metric-icon-wrap" style="color: var(--color-success);">
+                  <span data-icon="check-circle-2" data-width="18" data-height="18"></span>
+                </div>
+              </div>
+              <div class="metric-value" id="teacher-stat-attendance">—</div>
+              <div class="metric-trend trend-neutral">
+                <span data-icon="info" data-width="14" data-height="14"></span>
+                <span id="teacher-stat-attendance-desc">Class sessions recorded</span>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Workspace Quick Actions & Courses Overview -->
+          <section class="workspace-placeholder-card" style="margin-bottom: var(--space-5);" aria-label="Faculty Quick Actions">
+            <div class="placeholder-header">
+              <div class="placeholder-title-wrap">
+                <div class="placeholder-icon-badge" style="background-color: var(--role-teacher-bg); color: var(--role-teacher-text);">
+                  <span data-icon="graduation-cap" data-width="22" data-height="22"></span>
+                </div>
+                <div>
+                  <h2 class="placeholder-title" style="margin: 0;">Teaching &amp; Evaluation Quick Actions</h2>
+                  <p class="placeholder-desc" style="margin: 0;">Jump directly into course offerings, assessments, gradebook entry, or attendance tracking.</p>
+                </div>
+              </div>
+              <div class="placeholder-quick-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-quick-courses">
+                  <span data-icon="book-open" data-width="14" data-height="14"></span>
+                  <span>My Courses</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-quick-assessments">
+                  <span data-icon="award" data-width="14" data-height="14"></span>
+                  <span>Assessments</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-quick-marks">
+                  <span data-icon="trending-up" data-width="14" data-height="14"></span>
+                  <span>Enter Marks</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-tch-quick-attendance">
+                  <span data-icon="check-circle-2" data-width="14" data-height="14"></span>
+                  <span>Mark Attendance</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Empty State when 0 assigned courses -->
+            <div class="empty-state-card" id="teacher-empty-state" style="display: none; margin-top: var(--space-4);">
+              <div class="empty-state-icon-wrap">
+                <span data-icon="book-open" data-width="24" data-height="24"></span>
+              </div>
+              <h3 class="empty-state-title">No Assigned Course Offerings Yet</h3>
+              <p class="empty-state-desc">
+                You currently have no semester subject offerings assigned to your faculty profile. Once an administrator assigns your offerings, your courses, student rosters, assessments, and attendance tools will become active here.
+              </p>
+              <span class="empty-state-badge">
+                <span class="status-dot status-dot-neutral"></span>
+                Awaiting Course Allocation
+              </span>
+            </div>
+
+            <!-- Assigned Courses Cards Preview -->
+            <div id="tch-overview-courses-grid" class="module-cards-grid" style="margin-top: var(--space-4); display: none;"></div>
+          </section>
+
+          <!-- Recent Assessments & Recent Attendance Sessions -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: var(--space-5);">
+            <section class="data-table-card" aria-label="Recent Assessments">
+              <div class="table-toolbar" style="justify-content: space-between;">
+                <h3 style="margin: 0; font-size: var(--font-size-md); font-weight: 700; color: var(--color-slate-900);">Recent Assessments</h3>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-tch-ov-view-assessments">View All &rarr;</button>
+              </div>
+              <div id="tch-ov-assessments-empty" style="padding: var(--space-6); text-align: center; color: var(--color-slate-500); font-size: var(--font-size-sm);">
+                No assessments created yet for your assigned courses.
+              </div>
+              <div class="table-responsive-wrapper" id="tch-ov-assessments-wrap" style="display: none;">
+                <table class="data-table data-table-compact">
+                  <thead>
+                    <tr>
+                      <th>Assessment</th>
+                      <th>Course</th>
+                      <th>Max</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tch-ov-assessments-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="data-table-card" aria-label="Recent Attendance Sessions">
+              <div class="table-toolbar" style="justify-content: space-between;">
+                <h3 style="margin: 0; font-size: var(--font-size-md); font-weight: 700; color: var(--color-slate-900);">Recent Attendance Sessions</h3>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-tch-ov-view-sessions">Open Register &rarr;</button>
+              </div>
+              <div id="tch-ov-sessions-empty" style="padding: var(--space-6); text-align: center; color: var(--color-slate-500); font-size: var(--font-size-sm);">
+                No attendance sessions logged yet for your assigned courses.
+              </div>
+              <div class="table-responsive-wrapper" id="tch-ov-sessions-wrap" style="display: none;">
+                <table class="data-table data-table-compact">
+                  <thead>
+                    <tr>
+                      <th>Session Date</th>
+                      <th>Course</th>
+                      <th>Type</th>
+                      <th>Topic</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tch-ov-sessions-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+        </div>
+
+        <!-- ==================================================================
+             VIEW 2: MY COURSES / ASSIGNED SUBJECTS
+             ================================================================== -->
+        <div id="view-tch-courses" class="dashboard-view" style="display: none;">
+          <div class="view-header">
+            <div class="view-title-group">
+              <div style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium); margin-bottom: 2px;">
+                Portal / Faculty Desk / My Courses
+              </div>
+              <h1 class="view-title">My Assigned Course Offerings</h1>
+              <p class="view-desc">Courses assigned to your faculty profile, scoped strictly to your teaching allocations.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-courses-refresh">
+                <span data-icon="refresh-cw" data-width="14" data-height="14"></span>
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-card" id="tch-courses-card">
+            <div class="table-toolbar">
+              <div class="table-toolbar-left" style="flex-wrap: wrap;">
+                <div class="table-search-wrap">
+                  <span class="table-search-icon" data-icon="search" data-width="14" data-height="14"></span>
+                  <input type="text" id="tch-courses-search" class="table-search-input" placeholder="Search by subject code, name, or term..." aria-label="Search assigned courses">
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium);">Year:</span>
+                  <select id="tch-courses-ay" class="table-filter-select" aria-label="Filter courses by academic year">
+                    <option value="all">All Academic Years</option>
+                  </select>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium);">Semester:</span>
+                  <select id="tch-courses-sem" class="table-filter-select" aria-label="Filter courses by semester">
+                    <option value="all">All Semesters</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-tch-courses-reset" style="font-size: 0.75rem; height: 32px;">Reset</button>
+              </div>
+              <div class="table-toolbar-right">
+                <span id="tch-courses-badge" class="badge badge-neutral">0 Courses</span>
+              </div>
+            </div>
+
+            <div id="tch-courses-loading" class="table-loading-state" style="display: none;">
+              <span data-icon="refresh-cw" data-width="24" data-height="24" class="pulsing" style="color: var(--color-primary-600);"></span>
+              <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-slate-600);">Loading your assigned course offerings...</p>
+            </div>
+
+            <div id="tch-courses-error" class="empty-state-card" style="display: none; margin: var(--space-4); border-color: var(--color-danger-border); background: var(--color-danger-bg);">
+              <h3 class="empty-state-title" style="color: var(--color-danger-text);">Unable to Load Courses</h3>
+              <p class="empty-state-desc" id="tch-courses-error-msg" style="color: var(--color-danger-text);">Error loading offerings.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-courses-retry">Retry</button>
+            </div>
+
+            <div id="tch-courses-list-wrap" style="padding: var(--space-4);">
+              <div id="tch-courses-grid" class="module-cards-grid"></div>
+            </div>
+          </div>
+
+          <div class="empty-state-card" id="tch-courses-empty" style="display: none;">
+            <div class="empty-state-icon-wrap"><span data-icon="book-open" data-width="26" data-height="26"></span></div>
+            <h3 class="empty-state-title">No Assigned Course Offerings</h3>
+            <p class="empty-state-desc">You have not been assigned to any semester course offerings yet. Contact an Administrator to allocate subjects to your profile.</p>
+          </div>
+
+          <div class="empty-state-card" id="tch-courses-no-results" style="display: none;">
+            <div class="empty-state-icon-wrap"><span data-icon="search" data-width="26" data-height="26"></span></div>
+            <h3 class="empty-state-title">No Matching Courses</h3>
+            <p class="empty-state-desc">No assigned offerings matched your search or term filters.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-courses-clear">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             VIEW 3: STUDENT ROSTER
+             ================================================================== -->
+        <div id="view-tch-roster" class="dashboard-view" style="display: none;">
+          <div class="view-header">
+            <div class="view-title-group">
+              <div style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium); margin-bottom: 2px;">
+                Portal / Faculty Desk / Student Roster
+              </div>
+              <h1 class="view-title">Assigned Course Student Roster</h1>
+              <p class="view-desc">Students enrolled in semesters containing your assigned offerings. Unauthorized students remain isolated.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-roster-refresh">
+                <span data-icon="refresh-cw" data-width="14" data-height="14"></span>
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-card" id="tch-roster-card">
+            <div class="table-toolbar">
+              <div class="table-toolbar-left" style="flex-wrap: wrap;">
+                <div class="table-search-wrap">
+                  <span class="table-search-icon" data-icon="search" data-width="14" data-height="14"></span>
+                  <input type="text" id="tch-roster-search" class="table-search-input" placeholder="Search by PRN, student name, or email..." aria-label="Search roster">
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium);">Course:</span>
+                  <select id="tch-roster-course" class="table-filter-select" aria-label="Filter roster by assigned course">
+                    <option value="all">All Assigned Courses</option>
+                  </select>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium);">Enrollment:</span>
+                  <select id="tch-roster-status" class="table-filter-select" aria-label="Filter roster by enrollment status">
+                    <option value="all">All Statuses</option>
+                    <option value="Enrolled">Enrolled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Dropped">Dropped</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-tch-roster-reset" style="font-size: 0.75rem; height: 32px;">Reset</button>
+              </div>
+              <div class="table-toolbar-right">
+                <span id="tch-roster-badge" class="badge badge-neutral">0 Students</span>
+              </div>
+            </div>
+
+            <div id="tch-roster-loading" class="table-loading-state" style="display: none;">
+              <span data-icon="refresh-cw" data-width="24" data-height="24" class="pulsing" style="color: var(--color-primary-600);"></span>
+              <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-slate-600);">Loading authorized student roster...</p>
+            </div>
+
+            <div id="tch-roster-error" class="empty-state-card" style="display: none; margin: var(--space-4); border-color: var(--color-danger-border); background: var(--color-danger-bg);">
+              <h3 class="empty-state-title" style="color: var(--color-danger-text);">Unable to Load Roster</h3>
+              <p class="empty-state-desc" id="tch-roster-error-msg" style="color: var(--color-danger-text);">Error loading students.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-roster-retry">Retry</button>
+            </div>
+
+            <div class="table-responsive-wrapper" id="tch-roster-table-wrap">
+              <table class="data-table data-table-compact" id="tch-roster-table" aria-label="Teacher Student Roster">
+                <thead>
+                  <tr>
+                    <th>PRN / Roll No.</th>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Academic Term</th>
+                    <th>Enrollment</th>
+                    <th>Academic Status</th>
+                    <th style="text-align: right;">Academic Summary</th>
+                  </tr>
+                </thead>
+                <tbody id="tch-roster-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="empty-state-card" id="tch-roster-empty" style="display: none;">
+            <div class="empty-state-icon-wrap"><span data-icon="users" data-width="26" data-height="26"></span></div>
+            <h3 class="empty-state-title">No Students in Assigned Offerings</h3>
+            <p class="empty-state-desc">No enrolled students exist in the semesters of your assigned course offerings yet.</p>
+          </div>
+
+          <div class="empty-state-card" id="tch-roster-no-results" style="display: none;">
+            <div class="empty-state-icon-wrap"><span data-icon="search" data-width="26" data-height="26"></span></div>
+            <h3 class="empty-state-title">No Matching Students</h3>
+            <p class="empty-state-desc">No roster entries matched your current search or filter settings.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-roster-clear">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             VIEW 4: ASSESSMENTS MANAGEMENT
+             ================================================================== -->
+        <div id="view-tch-assessments" class="dashboard-view" style="display: none;">
+          <div class="view-header">
+            <div class="view-title-group">
+              <div style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium); margin-bottom: 2px;">
+                Portal / Faculty Desk / Assessments
+              </div>
+              <h1 class="view-title">Course Assessment Management</h1>
+              <p class="view-desc">Create and manage exams, quizzes, assignments, and projects strictly for your assigned course offerings.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-ass-refresh">
+                <span data-icon="refresh-cw" data-width="14" data-height="14"></span>
+                <span>Refresh</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-tch-open-create-ass">
+                <span data-icon="plus" data-width="14" data-height="14"></span>
+                <span>New Assessment</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-card" id="tch-ass-card">
+            <div class="table-toolbar">
+              <div class="table-toolbar-left" style="flex-wrap: wrap;">
+                <div class="table-search-wrap">
+                  <span class="table-search-icon" data-icon="search" data-width="14" data-height="14"></span>
+                  <input type="text" id="tch-ass-search" class="table-search-input" placeholder="Search assessments by title or course..." aria-label="Search assessments">
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium);">Course:</span>
+                  <select id="tch-ass-course" class="table-filter-select" aria-label="Filter assessments by course">
+                    <option value="all">All Assigned Courses</option>
+                  </select>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium);">Type:</span>
+                  <select id="tch-ass-type" class="table-filter-select" aria-label="Filter assessments by type">
+                    <option value="all">All Types</option>
+                    <option value="Exam">Exam</option>
+                    <option value="Quiz">Quiz</option>
+                    <option value="Assignment">Assignment</option>
+                    <option value="Project">Project</option>
+                    <option value="Practical">Practical</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-tch-ass-reset" style="font-size: 0.75rem; height: 32px;">Reset</button>
+              </div>
+              <div class="table-toolbar-right">
+                <span id="tch-ass-badge" class="badge badge-neutral">0 Assessments</span>
+              </div>
+            </div>
+
+            <div id="tch-ass-loading" class="table-loading-state" style="display: none;">
+              <span data-icon="refresh-cw" data-width="24" data-height="24" class="pulsing" style="color: var(--color-primary-600);"></span>
+              <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-slate-600);">Loading assessments...</p>
+            </div>
+
+            <div id="tch-ass-error" class="empty-state-card" style="display: none; margin: var(--space-4); border-color: var(--color-danger-border); background: var(--color-danger-bg);">
+              <h3 class="empty-state-title" style="color: var(--color-danger-text);">Unable to Load Assessments</h3>
+              <p class="empty-state-desc" id="tch-ass-error-msg" style="color: var(--color-danger-text);">Error loading assessments.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-ass-retry">Retry</button>
+            </div>
+
+            <div class="table-responsive-wrapper" id="tch-ass-table-wrap">
+              <table class="data-table data-table-compact" id="tch-ass-table" aria-label="Teacher Assessments">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Assessment</th>
+                    <th>Course &amp; Term</th>
+                    <th>Max Marks</th>
+                    <th>Weightage</th>
+                    <th>Date</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tch-ass-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="empty-state-card" id="tch-ass-empty" style="display: none;">
+            <div class="empty-state-icon-wrap"><span data-icon="award" data-width="26" data-height="26"></span></div>
+            <h3 class="empty-state-title">No Assessments Created</h3>
+            <p class="empty-state-desc">Create your first assessment for an assigned course offering to begin grading students.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-tch-ass-empty-create">
+              <span data-icon="plus" data-width="14" data-height="14"></span>
+              <span>Create First Assessment</span>
+            </button>
+          </div>
+
+          <div class="empty-state-card" id="tch-ass-no-results" style="display: none;">
+            <div class="empty-state-icon-wrap"><span data-icon="search" data-width="26" data-height="26"></span></div>
+            <h3 class="empty-state-title">No Matching Assessments</h3>
+            <p class="empty-state-desc">Try adjusting your search or filter selections.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-ass-clear">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             VIEW 5: MARKS ENTRY & MANAGEMENT
+             ================================================================== -->
+        <div id="view-tch-marks" class="dashboard-view" style="display: none;">
+          <div class="view-header">
+            <div class="view-title-group">
+              <div style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium); margin-bottom: 2px;">
+                Portal / Faculty Desk / Marks
+              </div>
+              <h1 class="view-title">Marks Entry &amp; Gradebook</h1>
+              <p class="view-desc">Record and update student assessment scores with real-time max-marks validation and transactional bulk save.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-tch-marks-save-all" disabled>
+                <span data-icon="check-circle" data-width="14" data-height="14"></span>
+                <span>Save All Marks</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-card">
+            <div class="table-toolbar" style="flex-wrap: wrap; gap: var(--space-3);">
+              <div class="table-toolbar-left" style="flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: 600;">Course:</span>
+                  <select id="tch-marks-course" class="table-filter-select" aria-label="Select course for marks entry">
+                    <option value="">Select Assigned Course...</option>
+                  </select>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: 600;">Assessment:</span>
+                  <select id="tch-marks-assessment" class="table-filter-select" aria-label="Select assessment for marks entry">
+                    <option value="">Select Assessment...</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-toolbar-right">
+                <span id="tch-marks-meta-badge" class="badge badge-neutral">Select a course &amp; assessment</span>
+              </div>
+            </div>
+
+            <div id="tch-marks-feedback-banner" class="form-help-box warning" style="display: none; margin: var(--space-3) var(--space-4);"></div>
+
+            <div id="tch-marks-loading" class="table-loading-state" style="display: none;">
+              <span data-icon="refresh-cw" data-width="24" data-height="24" class="pulsing" style="color: var(--color-primary-600);"></span>
+              <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-slate-600);">Loading eligible students and marks...</p>
+            </div>
+
+            <div id="tch-marks-prompt" class="empty-state-card" style="margin: var(--space-4);">
+              <div class="empty-state-icon-wrap"><span data-icon="trending-up" data-width="26" data-height="26"></span></div>
+              <h3 class="empty-state-title">Select Course &amp; Assessment</h3>
+              <p class="empty-state-desc">Choose an assigned course offering and an assessment above to load eligible enrolled students for grade entry.</p>
+            </div>
+
+            <div class="table-responsive-wrapper" id="tch-marks-table-wrap" style="display: none;">
+              <table class="data-table data-table-compact" id="tch-marks-table" aria-label="Marks Entry Sheet">
+                <thead>
+                  <tr>
+                    <th>PRN / Roll No.</th>
+                    <th>Student</th>
+                    <th style="min-width: 150px;">Marks Obtained</th>
+                    <th>Percentage</th>
+                    <th style="min-width: 180px;">Remarks</th>
+                    <th>Record Status</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="tch-marks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             VIEW 6: ATTENDANCE MANAGEMENT
+             ================================================================== -->
+        <div id="view-tch-attendance" class="dashboard-view" style="display: none;">
+          <div class="view-header">
+            <div class="view-title-group">
+              <div style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium); margin-bottom: 2px;">
+                Portal / Faculty Desk / Attendance
+              </div>
+              <h1 class="view-title">Attendance Register &amp; Sessions</h1>
+              <p class="view-desc">Schedule class sessions and record Present, Late, Absent, or Excused attendance for enrolled students.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-open-create-session">
+                <span data-icon="plus" data-width="14" data-height="14"></span>
+                <span>New Session</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-open-edit-session" disabled>
+                <span data-icon="edit" data-width="14" data-height="14"></span>
+                <span>Edit Session</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-tch-att-save-all" disabled>
+                <span data-icon="check-circle" data-width="14" data-height="14"></span>
+                <span>Save Roll Call</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-card">
+            <div class="table-toolbar" style="flex-wrap: wrap; gap: var(--space-3);">
+              <div class="table-toolbar-left" style="flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: 600;">Course:</span>
+                  <select id="tch-att-course" class="table-filter-select" aria-label="Select course for attendance">
+                    <option value="">Select Assigned Course...</option>
+                  </select>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: 600;">Session:</span>
+                  <select id="tch-att-session" class="table-filter-select" aria-label="Select attendance session">
+                    <option value="">Select Session...</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-tch-mark-all-present" disabled style="height: 32px;">Mark All Present</button>
+              </div>
+              <div class="table-toolbar-right" id="tch-att-summary-badges" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <span class="badge badge-neutral">Select a session</span>
+              </div>
+            </div>
+
+            <div id="tch-att-loading" class="table-loading-state" style="display: none;">
+              <span data-icon="refresh-cw" data-width="24" data-height="24" class="pulsing" style="color: var(--color-primary-600);"></span>
+              <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-slate-600);">Loading session roster and attendance...</p>
+            </div>
+
+            <div id="tch-att-prompt" class="empty-state-card" style="margin: var(--space-4);">
+              <div class="empty-state-icon-wrap"><span data-icon="check-circle-2" data-width="26" data-height="26"></span></div>
+              <h3 class="empty-state-title">Select Course &amp; Session</h3>
+              <p class="empty-state-desc">Choose an assigned course offering and session above (or create a new session) to take attendance.</p>
+            </div>
+
+            <div class="table-responsive-wrapper" id="tch-att-table-wrap" style="display: none;">
+              <table class="data-table data-table-compact" id="tch-att-table" aria-label="Attendance Roll Call Sheet">
+                <thead>
+                  <tr>
+                    <th>PRN / Roll No.</th>
+                    <th>Student</th>
+                    <th style="min-width: 170px;">Attendance Status</th>
+                    <th style="min-width: 180px;">Remarks</th>
+                    <th>Record State</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="tch-att-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             VIEW 7: PERFORMANCE & ATTENDANCE ANALYTICS
+             ================================================================== -->
+        <div id="view-tch-analytics" class="dashboard-view" style="display: none;">
+          <div class="view-header">
+            <div class="view-title-group">
+              <div style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium); margin-bottom: 2px;">
+                Portal / Faculty Desk / Performance Analytics
+              </div>
+              <h1 class="view-title">Performance &amp; Attendance Analytics</h1>
+              <p class="view-desc">Course-level assessment attainment, student performance breakdown, attendance percentages, and defaulter tracking.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-tch-ana-refresh">
+                <span data-icon="refresh-cw" data-width="14" data-height="14"></span>
+                <span>Refresh Analytics</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-card" style="margin-bottom: var(--space-5);">
+            <div class="table-toolbar" style="flex-wrap: wrap;">
+              <div class="table-toolbar-left" style="flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: 600;">Course Offering:</span>
+                  <select id="tch-ana-course" class="table-filter-select" aria-label="Select course for analytics">
+                    <option value="">Select Assigned Course...</option>
+                  </select>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  <span style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: 600;">Attendance Threshold (%):</span>
+                  <input type="number" id="tch-ana-threshold" class="form-input" value="75" min="0" max="100" step="1" style="width: 82px; height: 32px; padding: 4px 8px;" aria-label="Low attendance threshold percentage">
+                </div>
+              </div>
+              <div class="table-toolbar-right">
+                <span id="tch-ana-rule-note" class="badge badge-neutral">Excused excluded &bull; Not Evaluated when 0</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tch-ana-loading" class="table-loading-state" style="display: none;">
+            <span data-icon="refresh-cw" data-width="24" data-height="24" class="pulsing" style="color: var(--color-primary-600);"></span>
+            <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-slate-600);">Computing analytics from database records...</p>
+          </div>
+
+          <div id="tch-ana-empty" class="empty-state-card" style="display: none;">
+            <div class="empty-state-icon-wrap"><span data-icon="bar-chart-2" data-width="26" data-height="26"></span></div>
+            <h3 class="empty-state-title">No Analytics Available</h3>
+            <p class="empty-state-desc">Assign or select a course offering to inspect real-time class performance and attendance analytics.</p>
+          </div>
+
+          <div id="tch-ana-content" style="display: none;">
+            <section class="metric-cards-grid" style="margin-bottom: var(--space-5);">
+              <div class="metric-card accent-admin">
+                <div class="metric-header">
+                  <span class="metric-label">Class Average Score</span>
+                </div>
+                <div class="metric-value" id="ana-kpi-avg-marks">—</div>
+                <div class="metric-trend trend-neutral"><span id="ana-kpi-evaluated">0 students evaluated</span></div>
+              </div>
+              <div class="metric-card accent-success">
+                <div class="metric-header">
+                  <span class="metric-label">Highest / Lowest Score</span>
+                </div>
+                <div class="metric-value" id="ana-kpi-hi-lo" style="font-size: 1.35rem;">—</div>
+                <div class="metric-trend trend-neutral"><span>Raw percentage span</span></div>
+              </div>
+              <div class="metric-card accent-teacher">
+                <div class="metric-header">
+                  <span class="metric-label">Class Avg Attendance</span>
+                </div>
+                <div class="metric-value" id="ana-kpi-avg-att">—</div>
+                <div class="metric-trend trend-neutral"><span id="ana-kpi-sessions">0 sessions conducted</span></div>
+              </div>
+              <div class="metric-card accent-warning">
+                <div class="metric-header">
+                  <span class="metric-label">Low Attendance Alerts</span>
+                </div>
+                <div class="metric-value" id="ana-kpi-defaulters">0</div>
+                <div class="metric-trend trend-neutral"><span id="ana-kpi-threshold-label">Below 75% evaluated attendance</span></div>
+              </div>
+            </section>
+
+            <!-- Charts & Tables Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-5); margin-bottom: var(--space-5);">
+              <section class="data-table-card" style="padding: var(--space-4);">
+                <h3 style="margin: 0 0 var(--space-3) 0; font-size: var(--font-size-md); font-weight: 700; color: var(--color-slate-900);">Assessment-Wise Class Performance</h3>
+                <div id="tch-ana-ass-bars"></div>
+              </section>
+
+              <section class="data-table-card" style="padding: var(--space-4);">
+                <h3 style="margin: 0 0 var(--space-3) 0; font-size: var(--font-size-md); font-weight: 700; color: var(--color-slate-900);">Low Attendance Defaulters (Evaluated Records)</h3>
+                <div id="tch-ana-defaulters-empty" style="padding: var(--space-4); color: var(--color-slate-500); font-size: var(--font-size-sm); display: none;">
+                  No students below the selected attendance threshold (Not Evaluated students excluded).
+                </div>
+                <div class="table-responsive-wrapper" id="tch-ana-defaulters-wrap">
+                  <table class="data-table data-table-compact">
+                    <thead>
+                      <tr>
+                        <th>PRN</th>
+                        <th>Student</th>
+                        <th>Evaluated</th>
+                        <th>Attendance %</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tch-ana-defaulters-tbody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <!-- Combined Student-Wise Performance & Attendance Breakdown -->
+            <section class="data-table-card">
+              <div class="table-toolbar" style="justify-content: space-between;">
+                <h3 style="margin: 0; font-size: var(--font-size-md); font-weight: 700; color: var(--color-slate-900);">Student-Wise Performance &amp; Attendance</h3>
+                <span class="badge badge-neutral" id="tch-ana-stu-badge">0 Students</span>
+              </div>
+              <div class="table-responsive-wrapper">
+                <table class="data-table data-table-compact" id="tch-ana-stu-table">
+                  <thead>
+                    <tr>
+                      <th>PRN / Roll No.</th>
+                      <th>Student</th>
+                      <th>Assessments Taken</th>
+                      <th>Marks Attainment</th>
+                      <th>Evaluated Sessions</th>
+                      <th>Attendance %</th>
+                      <th>Attention Indicator</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tch-ana-stu-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             VIEW 8: FACULTY PROFILE / ACCOUNT
+             ================================================================== -->
+        <div id="view-tch-profile" class="dashboard-view" style="display: none;">
+          <div class="view-header">
+            <div class="view-title-group">
+              <div style="font-size: var(--font-size-xs); color: var(--color-slate-500); font-weight: var(--font-weight-medium); margin-bottom: 2px;">
+                Portal / Faculty Desk / Profile &amp; Account
+              </div>
+              <h1 class="view-title">Faculty Profile &amp; Account Security</h1>
+              <p class="view-desc">Verified faculty credentials, institutional assignment metadata, and password security management.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-5);">
+            <section class="data-table-card" style="padding: var(--space-5);">
+              <h3 style="margin: 0 0 var(--space-4) 0; font-size: var(--font-size-md); font-weight: 700; color: var(--color-slate-900);">Faculty Identity</h3>
+              <div style="display: grid; gap: var(--space-3); font-size: var(--font-size-sm);">
+                <div><span style="color: var(--color-slate-500);">Full Name:</span> <strong class="user-display-name">—</strong></div>
+                <div><span style="color: var(--color-slate-500);">Institutional Email:</span> <strong class="user-display-email">—</strong></div>
+                <div><span style="color: var(--color-slate-500);">Teacher Code:</span> <strong id="tch-prof-code">—</strong></div>
+                <div><span style="color: var(--color-slate-500);">Department:</span> <strong id="tch-prof-dept">—</strong></div>
+                <div><span style="color: var(--color-slate-500);">Designation:</span> <strong id="tch-prof-desig">—</strong></div>
+                <div><span style="color: var(--color-slate-500);">Assigned Courses:</span> <strong id="tch-prof-courses-count">0</strong></div>
+              </div>
+            </section>
+
+            <section class="data-table-card" style="padding: var(--space-5);">
+              <h3 style="margin: 0 0 var(--space-3) 0; font-size: var(--font-size-md); font-weight: 700; color: var(--color-slate-900);">Change Account Password</h3>
+              <form id="form-tch-change-pwd" novalidate>
+                <div class="form-group">
+                  <label for="tch-pwd-current" class="form-label">Current Password <span class="text-danger">*</span></label>
+                  <input type="password" id="tch-pwd-current" class="form-input" required>
+                  <span class="form-error-msg" id="tch-pwd-current-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="tch-pwd-new" class="form-label">New Password <span class="text-danger">*</span></label>
+                  <input type="password" id="tch-pwd-new" class="form-input" placeholder="Minimum 12 characters" minlength="12" required>
+                  <span class="form-error-msg" id="tch-pwd-new-error"></span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-tch-change-pwd-submit">Update Password &amp; Rotate Session</button>
+              </form>
+            </section>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             VIEW 9: TEACHING REPORTS & ANALYTICS (PHASE 7.5)
+             ================================================================== -->
+        <div id="view-tch-reports" class="dashboard-view" style="display: none;">
+          <div id="reports-workspace-mount"></div>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================================================
+       MODALS: TEACHER DASHBOARD
+       ==================================================================== -->
+
+  <!-- Course Offering Details Modal -->
+  <div id="modal-tch-course-details" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tch-cd-title">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <h3 id="tch-cd-title" class="modal-title">Course Offering Roster &amp; Summary</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-tch-course-details" aria-label="Close dialog">
+          <span data-icon="x" data-width="18" data-height="18"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="tch-cd-loading" class="table-loading-state" style="padding: var(--space-5);">
+          <span data-icon="refresh-cw" data-width="22" data-height="22" class="pulsing"></span>
+          <p style="margin: 0;">Loading enrolled students...</p>
+        </div>
+        <div id="tch-cd-content" style="display: none;">
+          <div style="padding: var(--space-3); background: var(--color-slate-50); border: 1px solid var(--color-slate-200); border-radius: var(--radius-md); margin-bottom: var(--space-3);">
+            <div style="font-weight: 700; color: var(--color-slate-900);" id="tch-cd-subject">—</div>
+            <div style="font-size: var(--font-size-xs); color: var(--color-slate-500); margin-top: 2px;" id="tch-cd-term">—</div>
+          </div>
+          <div class="table-responsive-wrapper" style="max-height: 260px; overflow-y: auto; border: 1px solid var(--color-slate-200); border-radius: var(--radius-md);">
+            <table class="data-table data-table-compact">
+              <thead>
+                <tr>
+                  <th>PRN / Roll No.</th>
+                  <th>Student Name</th>
+                  <th>Status</th>
+                  <th>Enrolled Date</th>
+                </tr>
+              </thead>
+              <tbody id="tch-cd-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="modal-tch-course-details">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Academic Summary Modal -->
+  <div id="modal-tch-student-summary" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tch-ss-title">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <h3 id="tch-ss-title" class="modal-title">Student Semester Summary</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-tch-student-summary" aria-label="Close dialog">
+          <span data-icon="x" data-width="18" data-height="18"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="tch-ss-loading" class="table-loading-state" style="padding: var(--space-5);">
+          <span data-icon="refresh-cw" data-width="22" data-height="22" class="pulsing"></span>
+          <p style="margin: 0;">Fetching authorized performance and attendance records...</p>
+        </div>
+        <div id="tch-ss-content" style="display: none;">
+          <div style="margin-bottom: var(--space-3);">
+            <div style="font-weight: 700; font-size: var(--font-size-md); color: var(--color-slate-900);" id="tch-ss-name">—</div>
+            <div style="font-size: var(--font-size-xs); color: var(--color-slate-500);" id="tch-ss-meta">—</div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4);">
+            <div class="detail-stat-box">
+              <div class="detail-stat-label">Semester Marks Avg</div>
+              <div class="detail-stat-value" id="tch-ss-marks-pct">—</div>
+            </div>
+            <div class="detail-stat-box">
+              <div class="detail-stat-label">Semester Attendance</div>
+              <div class="detail-stat-value" id="tch-ss-att-pct">—</div>
+            </div>
+          </div>
+          <div class="table-responsive-wrapper" style="border: 1px solid var(--color-slate-200); border-radius: var(--radius-md); max-height: 220px; overflow-y: auto;">
+            <table class="data-table data-table-compact">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Marks Obtained</th>
+                  <th>Marks %</th>
+                  <th>Attendance %</th>
+                </tr>
+              </thead>
+              <tbody id="tch-ss-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="modal-tch-student-summary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Assessment Modal -->
+  <div id="modal-tch-assessment" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tch-ass-modal-title">
+    <div class="modal-dialog modal-dialog-md">
+      <div class="modal-header">
+        <h3 id="tch-ass-modal-title" class="modal-title">Create Course Assessment</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-tch-assessment" aria-label="Close dialog">
+          <span data-icon="x" data-width="18" data-height="18"></span>
+        </button>
+      </div>
+      <form id="form-tch-assessment" novalidate>
+        <input type="hidden" id="tch-ass-form-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="tch-ass-form-course" class="form-label">Assigned Course Offering <span class="text-danger">*</span></label>
+            <select id="tch-ass-form-course" class="form-input" required></select>
+            <span class="form-error-msg" id="tch-ass-form-course-error"></span>
+          </div>
+          <div class="flex gap-4" style="flex-wrap: wrap;">
+            <div class="form-group" style="flex: 2 1 220px;">
+              <label for="tch-ass-form-name" class="form-label">Assessment Name <span class="text-danger">*</span></label>
+              <input type="text" id="tch-ass-form-name" class="form-input" maxlength="100" placeholder="e.g. Midterm Exam" required>
+              <span class="form-error-msg" id="tch-ass-form-name-error"></span>
+            </div>
+            <div class="form-group" style="flex: 1 1 150px;">
+              <label for="tch-ass-form-type" class="form-label">Type <span class="text-danger">*</span></label>
+              <select id="tch-ass-form-type" class="form-input" required>
+                <option value="Exam">Exam</option>
+                <option value="Quiz">Quiz</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Project">Project</option>
+                <option value="Practical">Practical</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex gap-4" style="flex-wrap: wrap;">
+            <div class="form-group" style="flex: 1 1 140px;">
+              <label for="tch-ass-form-max" class="form-label">Max Marks <span class="text-danger">*</span></label>
+              <input type="number" id="tch-ass-form-max" class="form-input" min="0.5" max="999.99" step="0.5" value="100" required>
+              <span class="form-error-msg" id="tch-ass-form-max-error"></span>
+            </div>
+            <div class="form-group" style="flex: 1 1 140px;">
+              <label for="tch-ass-form-weight" class="form-label">Weightage (%) <span class="text-danger">*</span></label>
+              <input type="number" id="tch-ass-form-weight" class="form-input" min="0.01" max="100" step="0.5" value="25" required>
+              <span class="form-error-msg" id="tch-ass-form-weight-error"></span>
+            </div>
+            <div class="form-group" style="flex: 1 1 160px;">
+              <label for="tch-ass-form-date" class="form-label">Assessment Date</label>
+              <input type="date" id="tch-ass-form-date" class="form-input">
+              <span class="form-error-msg" id="tch-ass-form-date-error"></span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-tch-assessment">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-tch-ass-form-submit">Save Assessment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Assessment Modal -->
+  <div id="modal-tch-delete-assessment" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tch-del-ass-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="tch-del-ass-title" class="modal-title" style="color: var(--color-danger);">Delete Assessment</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-tch-delete-assessment" aria-label="Close dialog">
+          <span data-icon="x" data-width="18" data-height="18"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="tch-del-ass-id">
+        <p style="margin: 0 0 var(--space-3) 0; font-size: var(--font-size-sm); color: var(--color-slate-700);">
+          Delete assessment <strong id="tch-del-ass-name">—</strong>? Assessments with recorded student marks cannot be deleted.
+        </p>
+        <div id="tch-del-ass-error" class="form-help-box warning" style="display: none; background: var(--color-danger-bg); border-color: var(--color-danger-border); color: var(--color-danger-text);"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-tch-delete-assessment">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-tch-del-ass-confirm">Delete Assessment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Attendance Session Modal -->
+  <div id="modal-tch-session" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tch-sess-modal-title">
+    <div class="modal-dialog modal-dialog-md">
+      <div class="modal-header">
+        <h3 id="tch-sess-modal-title" class="modal-title">Schedule Attendance Session</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-tch-session" aria-label="Close dialog">
+          <span data-icon="x" data-width="18" data-height="18"></span>
+        </button>
+      </div>
+      <form id="form-tch-session" novalidate>
+        <input type="hidden" id="tch-sess-form-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="tch-sess-form-course" class="form-label">Assigned Course Offering <span class="text-danger">*</span></label>
+            <select id="tch-sess-form-course" class="form-input" required></select>
+            <span class="form-error-msg" id="tch-sess-form-course-error"></span>
+          </div>
+          <div class="flex gap-4" style="flex-wrap: wrap;">
+            <div class="form-group" style="flex: 1 1 160px;">
+              <label for="tch-sess-form-date" class="form-label">Session Date <span class="text-danger">*</span></label>
+              <input type="date" id="tch-sess-form-date" class="form-input" required>
+              <span class="form-error-msg" id="tch-sess-form-date-error"></span>
+            </div>
+            <div class="form-group" style="flex: 1 1 140px;">
+              <label for="tch-sess-form-time" class="form-label">Time (HH:MM)</label>
+              <input type="time" id="tch-sess-form-time" class="form-input">
+              <span class="form-error-msg" id="tch-sess-form-time-error"></span>
+            </div>
+            <div class="form-group" style="flex: 1 1 140px;">
+              <label for="tch-sess-form-type" class="form-label">Session Type <span class="text-danger">*</span></label>
+              <select id="tch-sess-form-type" class="form-input" required>
+                <option value="Lecture">Lecture</option>
+                <option value="Lab">Lab</option>
+                <option value="Tutorial">Tutorial</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tch-sess-form-topic" class="form-label">Topic Covered</label>
+            <input type="text" id="tch-sess-form-topic" class="form-input" maxlength="255" placeholder="e.g. Transactions, Locks &amp; Isolation Levels">
+            <span class="form-error-msg" id="tch-sess-form-topic-error"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-tch-session">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-tch-sess-form-submit">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Account Details Modal -->
+  <div id="account-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Faculty Member Profile</h3>
+        <button type="button" id="close-account-modal-btn" class="btn-icon" aria-label="Close dialog">
+          <span data-icon="x" data-width="18" data-height="18"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <div class="form-input user-display-name" style="background: var(--color-slate-50);">—</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Institutional Email</label>
+          <div id="modal-user-email" class="form-input" style="background: var(--color-slate-50);">—</div>
+        </div>
+        <div class="flex gap-4">
+          <div class="form-group w-full">
+            <label class="form-label">Faculty Role</label>
+            <div id="modal-user-role" class="form-input" style="background: var(--color-slate-50);">—</div>
+          </div>
+          <div class="form-group w-full">
+            <label class="form-label">Token Version</label>
+            <div id="modal-token-version" class="form-input" style="background: var(--color-slate-50);">—</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Faculty Assignment Info</label>
+          <div id="modal-profile-info" class="text-sm text-muted">—</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('account-modal').classList.remove('is-open');">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="../js/icons.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/reports.js"></script>
+  <script src="../js/teacher.js"></script>
+
+</body>
+</html>
